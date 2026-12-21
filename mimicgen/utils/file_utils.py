@@ -315,6 +315,7 @@ def merge_all_hdf5(
 ):
     """
     Helper function to take all hdf5s in @folder and merge them into a single one.
+    If any source file could not be opened, keep the folder even when @delete_folder is set.
     Returns the number of hdf5s that were merged.
     """
     source_hdf5s = glob(os.path.join(folder, "*.hdf5"))
@@ -370,8 +371,11 @@ def merge_all_hdf5(
     f_new.close()
 
     if delete_folder:
-        print("removing folder at path {}".format(folder))
-        shutil.rmtree(folder)
+        if len(sorted_hdf5s) != len(source_hdf5s):
+            print("WARNING: keeping folder at path {} because some HDF5 files were skipped".format(folder))
+        else:
+            print("removing folder at path {}".format(folder))
+            shutil.rmtree(folder)
 
     if return_horizons:
         return len(sorted_hdf5s), horizons

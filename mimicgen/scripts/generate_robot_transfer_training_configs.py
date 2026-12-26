@@ -97,7 +97,7 @@ def make_gen(base_config, settings, output_dir, mod):
     """
     generator = ConfigGenerator(
         base_config_file=base_config,
-        script_file="", # will be overriden in next step
+        script_file="", # will be overridden in next step
         base_exp_name="bc_rnn_{}".format(mod),
     )
 

@@ -130,8 +130,8 @@ class MG_Config(Config):
         # general settings
         self.experiment.max_num_failures = 50           # maximum number of failure demos to save
         self.experiment.render_video = True             # whether to render some generated demos to video
-        self.experiment.num_demo_to_render = 50         # maxumum number of demos to render to video
-        self.experiment.num_fail_demo_to_render = 50    # maxumum number of failure demos to render to video
+        self.experiment.num_demo_to_render = 50         # maximum number of demos to render to video
+        self.experiment.num_fail_demo_to_render = 50    # maximum number of failure demos to render to video
         self.experiment.log_every_n_attempts = 50       # logs important info every N generation attempts
 
         # random seed for generation
@@ -140,7 +140,7 @@ class MG_Config(Config):
     def obs_config(self):
         """
         This function populates the `config.obs` attribute of the config, which has
-        setings for which observations to collect during data generation.
+        settings for which observations to collect during data generation.
         """
         self.obs.collect_obs = True     # whether to collect observations
         self.obs.camera_names = []      # which cameras to render observations from

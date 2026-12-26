@@ -243,7 +243,7 @@ def make_generator(config_file, settings):
     """
     generator = ConfigGenerator(
         base_config_file=config_file,
-        script_file="", # will be overriden in next step
+        script_file="", # will be overridden in next step
     )
 
     # set basic settings
